@@ -28,7 +28,7 @@ export default function TimelinePage() {
     <div className="max-w-[1200px] mx-auto px-6 py-5">
       {/* GA4 Header */}
       <div className="flex items-center justify-between mb-1">
-        <h1 className="text-[22px] font-normal text-[#202124]">タイムライン</h1>
+        <h1 className="text-[20px] font-normal text-[#202124]">タイムライン</h1>
         <div className="flex items-center gap-2 text-[12px] text-[#5f6368]">
           <span>{filtered.length} 枚</span>
         </div>

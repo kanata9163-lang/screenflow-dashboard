@@ -37,7 +37,7 @@ export default function DashboardPage() {
 
       {/* Page title */}
       <div className="flex items-center justify-between mb-4">
-        <h1 className="text-[22px] font-normal text-[#202124]">作業分析の概要</h1>
+        <h1 className="text-[20px] font-normal text-[#202124]">作業分析の概要</h1>
         <div className="flex items-center gap-1">
           <button className="w-8 h-8 rounded flex items-center justify-center text-[#5f6368] hover:bg-[#f1f3f4]">
             <Share2 size={18} />

@@ -9,7 +9,7 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-[800px] mx-auto px-6 py-5">
-      <h1 className="text-[22px] font-normal text-[#202124] mb-1">設定</h1>
+      <h1 className="text-[20px] font-normal text-[#202124] mb-1">設定</h1>
       <p className="text-[13px] text-[#5f6368] mb-6">ストレージ・キャプチャ・連携設定</p>
 
       {/* Storage */}

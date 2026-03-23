@@ -11,7 +11,7 @@ export default function WorkflowsPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-5">
       {/* GA4 Header */}
-      <h1 className="text-[22px] font-normal text-[#202124] mb-1">ワークフロー分析</h1>
+      <h1 className="text-[20px] font-normal text-[#202124] mb-1">ワークフロー分析</h1>
       <p className="text-[13px] text-[#5f6368] mb-6">AIが検出した繰り返し作業パターン</p>
 
       {/* Summary chips */}

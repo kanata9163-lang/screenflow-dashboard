@@ -1,167 +1,133 @@
 "use client";
 
-import { HardDrive, Database, Clock, Image, Trash2, Shield, Key, Download } from "lucide-react";
+import { HardDrive, Database, Clock, Image, Trash2, Shield, Key, Download, CheckCircle2 } from "lucide-react";
 import { getDemoStorageStats } from "@/lib/demo-data";
 
 export default function SettingsPage() {
   const stats = getDemoStorageStats();
-
   const usagePercent = Math.min((stats.total_size_mb / 1024) * 100, 100);
 
   return (
-    <div className="space-y-6 max-w-[1000px]">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-        <p className="text-sm text-slate-500 mt-0.5">設定・ストレージ管理</p>
-      </div>
+    <div className="max-w-[800px] mx-auto px-6 py-5">
+      <h1 className="text-[22px] font-normal text-[#202124] mb-1">設定</h1>
+      <p className="text-[13px] text-[#5f6368] mb-6">ストレージ・キャプチャ・連携設定</p>
 
-      {/* Storage Overview */}
-      <div className="bg-white rounded-xl border border-slate-200/60 p-6">
-        <div className="flex items-center gap-3 mb-5">
-          <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
-            <HardDrive size={18} />
+      {/* Storage */}
+      <div className="ga-card mb-4">
+        <div className="px-4 py-3 border-b border-[#e8eaed]">
+          <div className="flex items-center gap-2">
+            <HardDrive size={16} className="text-[#5f6368]" />
+            <h2 className="text-[14px] font-medium text-[#202124]">ストレージ</h2>
+            <CheckCircle2 size={16} className="text-[#1e8e3e]" />
           </div>
-          <div>
-            <h2 className="text-base font-semibold text-slate-800">ストレージ</h2>
-            <p className="text-xs text-slate-400">{stats.total_size_mb} MB / 1,024 MB 使用中</p>
-          </div>
+          <p className="text-[12px] text-[#5f6368] mt-0.5 ml-6">{stats.total_size_mb} MB / 1,024 MB 使用中</p>
         </div>
 
-        {/* Usage bar */}
-        <div className="mb-6">
-          <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-indigo-400 rounded-full transition-all duration-1000"
-              style={{ width: `${usagePercent}%` }}
-            />
+        <div className="px-4 py-3">
+          {/* Progress bar */}
+          <div className="mb-4">
+            <div className="h-[6px] bg-[#e8eaed] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#4285f4] rounded-full transition-all duration-700"
+                style={{ width: `${usagePercent}%` }}
+              />
+            </div>
+            <div className="flex justify-between mt-1 text-[11px] text-[#80868b]">
+              <span>{stats.total_size_mb} MB 使用</span>
+              <span>{(1024 - stats.total_size_mb).toFixed(0)} MB 空き</span>
+            </div>
           </div>
-          <div className="flex justify-between mt-2 text-xs text-slate-400">
-            <span>{stats.total_size_mb} MB 使用</span>
-            <span>{(1024 - stats.total_size_mb).toFixed(1)} MB 空き</span>
-          </div>
-        </div>
 
-        {/* Stats grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-slate-50 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-1">
-              <Image size={14} className="text-slate-400" />
-              <span className="text-xs text-slate-500">画像数</span>
-            </div>
-            <p className="text-xl font-bold text-slate-800">{stats.total_files.toLocaleString()}</p>
+          <div className="grid grid-cols-4 gap-3">
+            {[
+              { icon: Image, label: "画像数", value: stats.total_files.toLocaleString() },
+              { icon: Database, label: "DB サイズ", value: `${stats.db_size_mb} MB` },
+              { icon: Clock, label: "記録日数", value: `${stats.days}日` },
+              { icon: Image, label: "未分析", value: `${stats.unanalyzed}枚` },
+            ].map((item, i) => (
+              <div key={i} className="bg-[#f8f9fa] rounded px-3 py-2">
+                <div className="flex items-center gap-1.5 mb-0.5">
+                  <item.icon size={12} className="text-[#80868b]" />
+                  <span className="text-[11px] text-[#5f6368]">{item.label}</span>
+                </div>
+                <p className="text-[18px] text-[#202124]">{item.value}</p>
+              </div>
+            ))}
           </div>
-          <div className="bg-slate-50 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-1">
-              <Database size={14} className="text-slate-400" />
-              <span className="text-xs text-slate-500">DB サイズ</span>
-            </div>
-            <p className="text-xl font-bold text-slate-800">{stats.db_size_mb} MB</p>
-          </div>
-          <div className="bg-slate-50 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-1">
-              <Clock size={14} className="text-slate-400" />
-              <span className="text-xs text-slate-500">記録日数</span>
-            </div>
-            <p className="text-xl font-bold text-slate-800">{stats.days}日</p>
-          </div>
-          <div className="bg-amber-50 rounded-lg p-3">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs text-amber-600 font-medium">未分析</span>
-            </div>
-            <p className="text-xl font-bold text-amber-700">{stats.unanalyzed}枚</p>
-          </div>
-        </div>
 
-        <div className="flex gap-3 mt-5 pt-5 border-t border-slate-100">
-          <button className="flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 text-sm font-medium rounded-lg hover:bg-red-100 transition-colors">
-            <Trash2 size={15} />
-            古いデータを削除
-          </button>
-          <button className="flex items-center gap-2 px-4 py-2 bg-slate-50 text-slate-600 text-sm font-medium rounded-lg hover:bg-slate-100 transition-colors">
-            <Download size={15} />
-            データエクスポート
-          </button>
+          <div className="flex gap-2 mt-4 pt-3 border-t border-[#e8eaed]">
+            <button className="h-[32px] px-3 border border-[#dadce0] rounded text-[13px] text-[#d93025] hover:bg-[#fce8e6] transition-colors flex items-center gap-1.5">
+              <Trash2 size={14} />
+              古いデータを削除
+            </button>
+            <button className="h-[32px] px-3 border border-[#dadce0] rounded text-[13px] text-[#3c4043] hover:bg-[#f1f3f4] transition-colors flex items-center gap-1.5">
+              <Download size={14} />
+              エクスポート
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Capture Settings */}
-      <div className="bg-white rounded-xl border border-slate-200/60 p-6">
-        <h2 className="text-base font-semibold text-slate-800 mb-4">キャプチャ設定</h2>
-        <div className="space-y-4">
-          <div className="flex items-center justify-between py-3 border-b border-slate-50">
-            <div>
-              <p className="text-sm font-medium text-slate-700">撮影間隔</p>
-              <p className="text-xs text-slate-400 mt-0.5">スクリーンショットの撮影頻度</p>
+      <div className="ga-card mb-4">
+        <div className="px-4 py-3 border-b border-[#e8eaed]">
+          <h2 className="text-[14px] font-medium text-[#202124]">キャプチャ設定</h2>
+        </div>
+        <div className="divide-y divide-[#e8eaed]">
+          {[
+            { label: "撮影間隔", desc: "スクリーンショットの撮影頻度", value: "5秒" },
+            { label: "JPEG 品質", desc: "画像の圧縮品質", value: "70%" },
+            { label: "保持期間", desc: "自動削除までの日数", value: "30日" },
+            { label: "AI分析間隔", desc: "バッチ分析の実行頻度", value: "5分" },
+          ].map((setting, i) => (
+            <div key={i} className="flex items-center justify-between px-4 py-3">
+              <div>
+                <p className="text-[13px] text-[#202124]">{setting.label}</p>
+                <p className="text-[11px] text-[#80868b]">{setting.desc}</p>
+              </div>
+              <span className="text-[13px] text-[#202124] bg-[#f8f9fa] px-2.5 py-1 rounded">{setting.value}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">5秒</span>
-            </div>
-          </div>
-          <div className="flex items-center justify-between py-3 border-b border-slate-50">
-            <div>
-              <p className="text-sm font-medium text-slate-700">JPEG 品質</p>
-              <p className="text-xs text-slate-400 mt-0.5">画像の圧縮品質（低いほどファイルサイズ小）</p>
-            </div>
-            <span className="text-sm font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">70%</span>
-          </div>
-          <div className="flex items-center justify-between py-3 border-b border-slate-50">
-            <div>
-              <p className="text-sm font-medium text-slate-700">保持期間</p>
-              <p className="text-xs text-slate-400 mt-0.5">この期間を超えたスクリーンショットは自動削除</p>
-            </div>
-            <span className="text-sm font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">30日</span>
-          </div>
-          <div className="flex items-center justify-between py-3 border-b border-slate-50">
-            <div>
-              <p className="text-sm font-medium text-slate-700">AI分析間隔</p>
-              <p className="text-xs text-slate-400 mt-0.5">バッチ分析の実行頻度</p>
-            </div>
-            <span className="text-sm font-semibold text-slate-800 bg-slate-100 px-3 py-1 rounded-lg">5分</span>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* API Key */}
-      <div className="bg-white rounded-xl border border-slate-200/60 p-6">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-            <Key size={18} />
-          </div>
-          <div>
-            <h2 className="text-base font-semibold text-slate-800">API Keys</h2>
-            <p className="text-xs text-slate-400">外部サービスとの連携設定</p>
+      {/* API Keys */}
+      <div className="ga-card mb-4">
+        <div className="px-4 py-3 border-b border-[#e8eaed]">
+          <div className="flex items-center gap-2">
+            <Key size={16} className="text-[#5f6368]" />
+            <h2 className="text-[14px] font-medium text-[#202124]">API Keys</h2>
           </div>
         </div>
-        <div className="space-y-3">
-          <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between py-2 px-3 bg-[#f8f9fa] rounded">
             <div className="flex items-center gap-2">
-              <Shield size={14} className="text-emerald-500" />
-              <span className="text-sm text-slate-700">Anthropic API Key</span>
+              <Shield size={14} className="text-[#1e8e3e]" />
+              <span className="text-[13px] text-[#3c4043]">Anthropic API Key</span>
             </div>
-            <span className="text-xs bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full font-medium">設定済み</span>
+            <span className="text-[11px] bg-[#e6f4ea] text-[#1e8e3e] px-2 py-0.5 rounded font-medium">設定済み</span>
           </div>
+          <p className="text-[11px] text-[#80868b] mt-2 ml-1">
+            環境変数 <code className="bg-[#f1f3f4] px-1 py-0.5 rounded text-[10px]">ANTHROPIC_API_KEY</code> で設定
+          </p>
         </div>
-        <p className="text-xs text-slate-400 mt-3">
-          環境変数 <code className="bg-slate-100 px-1 py-0.5 rounded text-[11px]">ANTHROPIC_API_KEY</code> で設定してください
-        </p>
       </div>
 
       {/* Agent Setup */}
-      <div className="bg-white rounded-xl border border-slate-200/60 p-6">
-        <h2 className="text-base font-semibold text-slate-800 mb-4">ローカルエージェント設定</h2>
-        <p className="text-sm text-slate-600 mb-4">
-          スクリーンキャプチャを行うには、各デバイスでローカルエージェントを起動してください。
-        </p>
-        <div className="bg-slate-900 rounded-lg p-4 font-mono text-sm text-slate-300 space-y-1">
-          <p className="text-emerald-400"># セットアップ</p>
-          <p>cd screenflow && bash install.sh</p>
-          <p></p>
-          <p className="text-emerald-400"># 起動</p>
-          <p>python3 main.py</p>
-          <p></p>
-          <p className="text-emerald-400"># 自動起動 (macOS)</p>
-          <p>launchctl load ~/Library/LaunchAgents/com.screenflow.logger.plist</p>
+      <div className="ga-card">
+        <div className="px-4 py-3 border-b border-[#e8eaed]">
+          <h2 className="text-[14px] font-medium text-[#202124]">ローカルエージェント</h2>
+          <p className="text-[12px] text-[#5f6368] mt-0.5">各デバイスでスクリーンキャプチャを実行するエージェント</p>
+        </div>
+        <div className="px-4 py-3">
+          <div className="bg-[#202124] rounded px-4 py-3 font-mono text-[12px] text-[#e8eaed] space-y-0.5 leading-relaxed">
+            <p className="text-[#34a853]"># セットアップ</p>
+            <p>cd screenflow && bash install.sh</p>
+            <p className="mt-2 text-[#34a853]"># 起動</p>
+            <p>python3 main.py</p>
+            <p className="mt-2 text-[#34a853]"># 自動起動 (macOS)</p>
+            <p>launchctl load ~/Library/LaunchAgents/com.screenflow.logger.plist</p>
+          </div>
         </div>
       </div>
     </div>
